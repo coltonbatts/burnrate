@@ -1,0 +1,33 @@
+[package]
+name = "burnrate"
+version = "0.1.0"
+description = "Local-first macOS HUD and agent CLI/MCP server for AI subscription quota pacing and reset countdowns"
+authors = ["Burnrate"]
+edition = "2021"
+rust-version = "1.88"
+resolver = "3"
+
+[lib]
+name = "burnrate_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "burnrate"
+path = "src/main.rs"
+
+[[bin]]
+name = "burnrate-cli"
+path = "src/bin/burnrate-cli.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+notify = "6"
+thiserror = "2"
+dirs = "5"
